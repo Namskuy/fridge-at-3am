@@ -242,6 +242,38 @@ def draw_clock(cv, x, y, c):
 
 
 # ---------------------------------------------------------------- scene
+def draw_rope(cv, x, y0, y1, w=22):
+    """Thick pale spaghetti rope with a twist texture, slight S-wave.
+
+    Drawn in three passes: a darker gold edge, a pale-cream core, then
+    short diagonal darker dashes across it so the twist reads even at
+    thumbnail size. At 1024 px the rope is ~26 px wide (~6.5 px at
+    256 px thumbnail) -- the clearest line in the image, by design:
+    the whole joke hangs on it.
+    """
+    pts = []
+    y = int(y0)
+    while y <= int(y1):
+        xx = x + 6 * math.sin((y - y0) * 2.0 * math.pi / 120)
+        pts.append((xx, y))
+        y += 4
+    for i in range(len(pts) - 1):
+        cv.thick_line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1],
+                      w + 4, (172, 138, 58))
+    for i in range(len(pts) - 1):
+        cv.thick_line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1],
+                      w, (252, 234, 168))
+    # twist marks: diagonal darker dashes, alternating direction
+    y = int(y0) + 14
+    flip = 1
+    while y < int(y1):
+        xx = x + 6 * math.sin((y - y0) * 2.0 * math.pi / 120)
+        cv.thick_line(xx - 9, y - 7 * flip, xx + 9, y + 7 * flip,
+                      5, (216, 178, 88))
+        flip = -flip
+        y += 26
+
+
 def draw_scene(cv):
     # --- fridge interior: dark night blue, lighter towards the bulb
     cv.vgrad(0, 0, W, H, (13, 20, 44), (4, 6, 15))
@@ -285,12 +317,21 @@ def draw_scene(cv):
     cv.fill_rect(330, 336, 342, 346, (232, 122, 164))
     cv.thick_line(336, 316, 339, 306, 3, (60, 40, 30))
 
-    # --- spaghetti rope: three strands from a hook under the top shelf
-    cv.fill_rect(548, 396, 572, 408, (90, 96, 110))
-    cv.circle(560, 414, 11, (238, 206, 104))
-    cv.wavy_line(552, 416, 720, 7, 46, 6, (240, 210, 110))
-    cv.wavy_line(560, 416, 720, 7, 52, 6, (226, 194, 96))
-    cv.wavy_line(568, 416, 720, 7, 46, 6, (248, 222, 128))
+    # --- spaghetti rope: one thick pale rope, anchored visibly on the
+    # --- top shelf (a coil of it lies beside the empty plate) and
+    # --- running CONTINUOUSLY down past the cake to the middle shelf.
+    # --- It is the clearest line in the image: ~26 px wide, pale
+    # --- cream against the dark fridge, twist texture, so it reads
+    # --- at thumbnail size where the old 6 px strands vanished.
+    # coil of rope on the top shelf, beside the empty plate: a short
+    # tail lying on the shelf (clear of the plate, which ends at x=552)
+    # and a loop over the shelf's front edge that the rope hangs from
+    cv.thick_line(568, 370, 644, 366, 13, (252, 234, 168))
+    cv.thick_line(600, 362, 616, 374, 5, (216, 178, 88))
+    cv.arc(560, 384, 17, math.pi, 2.0 * math.pi, 18, (172, 138, 58))
+    cv.arc(560, 384, 17, math.pi, 2.0 * math.pi, 12, (252, 234, 168))
+    # the rope itself, shelf edge down past the cake
+    draw_rope(cv, 560, 380, 720)
 
     # --- THE CAKE (centre, in the spotlight): pink, a slice already
     # --- eaten, dangling from the rope mid-descent, gripping it tight.
@@ -305,12 +346,15 @@ def draw_scene(cv):
     cv.poly([(600, 536), (660, 560), (660, 648), (600, 648)], (250, 238, 214))
     cv.poly([(600, 562), (660, 578), (660, 590), (600, 578)], (122, 72, 52))
     cv.poly([(600, 606), (660, 618), (660, 630), (600, 620)], (122, 72, 52))
-    # arms raised overhead, gripping the rope (drawn over the body so
-    # the grip reads at thumbnail size)
-    cv.thick_line(496, 500, 550, 428, 15, (232, 122, 164))
-    cv.thick_line(624, 500, 572, 428, 15, (232, 122, 164))
-    cv.circle(550, 426, 10, (232, 122, 164))
-    cv.circle(572, 426, 10, (232, 122, 164))
+    # arms raised overhead, wrapping around the rope (drawn over the
+    # body so the grip reads at thumbnail size); the rope then passes
+    # IN FRONT of the arms at the grip, and the hands sit on top of
+    # it, one slightly above the other -- wrapped around, not floating
+    cv.thick_line(496, 500, 548, 436, 16, (232, 122, 164))
+    cv.thick_line(624, 500, 574, 436, 16, (232, 122, 164))
+    draw_rope(cv, 560, 398, 452)
+    cv.circle(550, 430, 12, (232, 122, 164))
+    cv.circle(572, 448, 12, (232, 122, 164))
     # cherry on top
     cv.circle(560, 462, 12, (214, 38, 64))
     cv.circle(556, 458, 4, (255, 120, 140))

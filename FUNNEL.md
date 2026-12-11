@@ -128,6 +128,31 @@ entry. Judging was done by the Builder directly against the brief and
 the winner playbook. Gemini browser and GLM/Dahl were NOT used
 (retired). Nothing in this file claims a verdict that does not exist.
 
+## v2 fix — rope readability (Verifier finding, 2026-12-11)
+
+- Problem (independent Verifier, evidence-based): at 256 px thumbnail
+  the spaghetti rope was nearly invisible, and at full size the yellow
+  strands showed mostly BELOW the cake; the arms formed a pink
+  inverted-V with no visible rope to grip. It read as "cake left its
+  plate", not "cake climbing down a rope".
+- Fix (only the rope + grip changed; cake, milk, eggs, pickle jar,
+  clock, bulb, plate, canvas 1024x1024 untouched):
+  - New `draw_rope()` helper: one thick rope (~26 px incl. dark-gold
+    edge, pale-cream core) with diagonal twist dashes, ~4x the old
+    6 px strands — ~6.5 px at 256 px thumbnail, the clearest line
+    in the image.
+  - Rope now runs CONTINUOUSLY from the top shelf (a tail lying on
+    the shelf right of the plate + a loop over the shelf's front
+    edge) down past the cake to the middle shelf.
+  - At the grip the rope is redrawn IN FRONT of the arms and the
+    hands sit on top of it, one slightly above the other — arms
+    wrapped around the rope, not a floating inverted-V.
+- Dimension beaten: still CRAFT + TWIST — same twist, better craft:
+  the escape mechanism (the rope) is now legible at thumbnail size,
+  which is what the joke hangs on.
+- Antigravity: no verdict (quota exhausted, reset ~14 Dec) — same
+  honest record as v1; judged against the brief + playbook.
+
 ## Visual QA (Builder, by viewing the render)
 
 - v1 render: cake sat ON the shelf reaching for the rope — the escape
