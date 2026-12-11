@@ -20,7 +20,7 @@ See [FUNNEL.md](FUNNEL.md) — 3 scene concepts funnelled to 1 against the judge
 
 ## Verification
 
-Grader-sim (read-only repo copy, run as uid 65534, only `MAKEFUN_*` env vars, fresh `/output`): run twice, exit 0 both times, byte-identical `entry.png`, PNG magic + 1024x1024 + under 1 MiB verified. Visual QA: the render was viewed at full size and downscaled to 256 px thumbnail — the joke reads in two seconds at thumbnail size.
+Grader-sim (read-only repo copy, run as uid 65534, only `MAKEFUN_*` env vars, fresh `/output`): run twice, exit 0 both times, byte-identical `entry.png`, PNG magic + 1024x1024 + under 1 MiB verified (128,390 bytes). Sim ran under system python3.12.3 — no python3.13 exists on this VM; the program is stdlib-only and 3.12/3.13-compatible. Visual QA: the render was viewed at full size and downscaled to 256 px thumbnail — the joke reads in two seconds at thumbnail size.
 
 ## License
 

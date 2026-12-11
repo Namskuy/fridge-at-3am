@@ -147,6 +147,23 @@ the winner playbook. Gemini browser and GLM/Dahl were NOT used
   clock, no network; the program draws the PNG at runtime from
   authored code only.
 
+## Grader-sim evidence (Builder run, 2026-12-11 ~14:43 WIB)
+
+- Script: `~/workspace/make-fun/agent/run-sim-py-image.sh` (new;
+  the pre-existing `run-sim-py.sh` is for kit-example campaigns with
+  reference outputs and points at a python3.13 that no longer exists
+  on this VM — it was NOT used).
+- Sim: read-only repo copy (dirs 0555, files 0444), /input read-only,
+  fresh /output chmod 0777, uid 65534 via setpriv, bare env (only
+  MAKEFUN_* vars). Run 1 exit 0, run 2 exit 0, outputs byte-identical
+  (`diff -r` clean, IDENTICAL fridge-at-3am). PNG verified: magic OK,
+  1024x1024, 128,390 bytes <= 1 MiB.
+- Honest caveat: no python3.13 exists on this VM, so the sim ran
+  under system python3.12.3. The program uses only stdlib modules
+  present in both (zlib, struct, math, os, sys) and no 3.13-only
+  syntax, so the grader's python3.13 run should behave identically;
+  the parent's own sim/kit check remains the final word.
+
 ## Files
 
 - `main.py` — the entrypoint. Hand-written rasterizer (shapes,
