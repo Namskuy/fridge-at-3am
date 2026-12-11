@@ -188,6 +188,15 @@ the winner playbook. Gemini browser and GLM/Dahl were NOT used
   present in both (zlib, struct, math, os, sys) and no 3.13-only
   syntax, so the grader's python3.13 run should behave identically;
   the parent's own sim/kit check remains the final word.
+- v2 sim (2026-12-11 ~14:55 WIB, same script, committed HEAD
+  943ba52): run 1 exit 0, run 2 exit 0, byte-identical (md5
+  dad8d3051274d2e69719a1787250fb40), PNG 128,586 bytes, 1024x1024,
+  <= 1 MiB. First sim attempt in this session tested the stale v1
+  HEAD because `git archive HEAD` reads committed code — caught by
+  the byte count matching v1 exactly, then re-run after commit.
+  Visual QA v2: rope clearly visible full-size AND at 256 px
+  thumbnail — pale rope from shelf loop down through the cake's
+  hands to the middle shelf; the escape reads in 2 seconds.
 
 ## Files
 
